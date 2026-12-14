@@ -8,52 +8,120 @@ from presentación.presentacion_posts import (
     actualizar_post,
     eliminar_post
 )
+from presentación.presentacion_comments import (
+    obtener_comentarios,
+    obtener_comentario_por_id,
+    crear_comentario,
+    actualizar_comentario,
+    eliminar_comentario
+)
+from presentación.presentacion_albums import (
+    obtener_albumes,
+    obtener_album_por_id,
+    crear_album,
+    actualizar_album,
+    eliminar_album
+)
+from presentación.presentacion_photos import (
+    obtener_fotos,
+    obtener_foto_por_id,
+    crear_foto,
+    actualizar_foto,
+    eliminar_foto
+)
+from presentación.presentacion_todos import (
+    obtener_tareas,
+    obtener_tarea_por_id,
+    crear_tarea,
+    actualizar_tarea,
+    eliminar_tarea
+)
+from presentación.presentacion_users import (
+    obtener_usuarios,
+    obtener_usuario_por_id,
+    crear_usuario,
+    actualizar_usuario,
+    eliminar_usuario
+)
+
+METODOS = ("GET (todos)", "GET por ID", "POST", "PUT", "DELETE")
+
+# Funciones de cada grupo, en el mismo orden que METODOS.
+OPERACIONES = {
+    "posts": (
+        obtener_posts,
+        obtener_post_por_id,
+        crear_post,
+        actualizar_post,
+        eliminar_post,
+    ),
+    "comments": (
+        obtener_comentarios,
+        obtener_comentario_por_id,
+        crear_comentario,
+        actualizar_comentario,
+        eliminar_comentario,
+    ),
+    "albums": (
+        obtener_albumes,
+        obtener_album_por_id,
+        crear_album,
+        actualizar_album,
+        eliminar_album,
+    ),
+    "photos": (
+        obtener_fotos,
+        obtener_foto_por_id,
+        crear_foto,
+        actualizar_foto,
+        eliminar_foto,
+    ),
+    "todos": (
+        obtener_tareas,
+        obtener_tarea_por_id,
+        crear_tarea,
+        actualizar_tarea,
+        eliminar_tarea,
+    ),
+    "users": (
+        obtener_usuarios,
+        obtener_usuario_por_id,
+        crear_usuario,
+        actualizar_usuario,
+        eliminar_usuario,
+    ),
+}
 
 
-def menu_posts():
-    """Solicita y ejecuta una operación GET o CRUD para el grupo posts."""
-    acciones = {
-        "1": ("GET (todas)", obtener_posts),
-        "2": ("GET por ID", obtener_post_por_id),
-        "3": ("POST", crear_post),
-        "4": ("PUT", actualizar_post),
-        "5": ("DELETE", eliminar_post),
-    }
-
+def menu_grupo(grupo):
+    """Solicita y ejecuta una operación GET o CRUD para el grupo indicado."""
     while True:
-        print("\n=== Operaciones de posts ===")
-        for opcion, (metodo, _) in acciones.items():
-            print(f"{opcion}. {metodo}")
+        print(f"\n=== Operaciones de {grupo} ===")
+        for numero, metodo in enumerate(METODOS, start=1):
+            print(f"{numero}. {metodo}")
         print("6. Volver al menú principal")
 
         seleccion = input("Seleccione una operación [1-6]: ").strip()
         if seleccion == "6":
             return
-        if seleccion in acciones:
-            acciones[seleccion][1]()
+        if seleccion in ("1", "2", "3", "4", "5"):
+            OPERACIONES[grupo][int(seleccion) - 1]()
         else:
             print("Opción no válida. Intente nuevamente.")
 
 
 def menu_principal():
-    """Solicita y devuelve un grupo de datos de JSONPlaceholder."""
+    """Muestra los grupos de datos hasta que el usuario decida salir."""
     while True:
         print("\n=== Menú principal ===")
         for opcion, grupo in grupos.items():
             print(f"{opcion}. {grupo}")
+        print("0. Salir")
 
-        seleccion = input("Seleccione el grupo de datos [1-6]: ").strip()
+        seleccion = input("Seleccione el grupo de datos [0-6]: ").strip()
+        if seleccion == "0":
+            return
         if seleccion in grupos:
-            grupo = grupos[seleccion]
-            print(f"Grupo seleccionado: {grupo}")
-            if grupo == "posts":
-                menu_posts()
-                continue
-            else:
-                print(
-                    f"Las operaciones para '{grupo}' deben ser implementadas "
-                    "por los estudiantes."
-                )
-            return grupo
-
-        print("Opción no válida. Intente nuevamente.")
+            menu_grupo(grupos[seleccion])
+        else:
+            print("Opción no válida. Intente nuevamente.")
